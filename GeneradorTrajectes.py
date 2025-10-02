@@ -24,9 +24,9 @@ import sys
 import os
 import processing
 from os.path import expanduser
-from PyQt5.QtCore import *
-from PyQt5.QtGui import *
-from PyQt5.QtWidgets import QAction,QMessageBox,QTableWidgetItem, QApplication,QToolBar
+from qgis.PyQt.QtCore import *
+from qgis.PyQt.QtGui import *
+from qgis.PyQt.QtWidgets import QAction,QMessageBox,QTableWidgetItem, QApplication,QToolBar
 from qgis.core import QgsMapLayer
 from qgis.core import QgsDataSourceUri
 from qgis.core import QgsVectorLayer
@@ -63,7 +63,7 @@ import unicodedata
 import datetime
 import time
 from qgis.utils import iface
-from PyQt5.QtSql import *
+from qgis.PyQt.QtSql import *
 import datetime
 import time
 
@@ -78,7 +78,7 @@ from _operator import itemgetter
 Variables globals per a la connexio
 i per guardar el color dels botons
 """
-Versio_modul="V_Q3.211203"
+Versio_modul="V_Q4.251002"
 micolorArea = None
 micolor = None
 nomBD1=""
@@ -1800,7 +1800,7 @@ class GeneradorTrajectes:
     
     def MouText(self):
         newCursor=QTextCursor(self.dlg.text_info.document())
-        newCursor.movePosition(QTextCursor.End)
+        newCursor.movePosition(QTextCursor.MoveOperation.End)
         self.dlg.text_info.setTextCursor(newCursor)
         
         
@@ -1916,7 +1916,7 @@ class GeneradorTrajectes:
         self.populateComboBox(self.dlg.comboConnexio ,conn,u'Selecciona connexió',True)
 
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result:
             # Do something useful here - delete the line containing pass and

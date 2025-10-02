@@ -8,9 +8,9 @@
 
 [general]
 name=Generador de Trajectes
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.44
 description=GeneradorTrajectes
-version=Q3.211203
+version=Q4.251002
 author=Josep Lopez
 email=jlopez@tecnocampus.cat
 
@@ -37,3 +37,5 @@ experimental=True
 # deprecated flag (applies to the whole plugin, not just a single version)
 deprecated=False
 
+# Add Qt6 compatibility
+supportsQt6=True
